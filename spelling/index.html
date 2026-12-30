@@ -4,372 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grade 2 spelling words</title>
-<meta name="claude:search" content="A read-aloud spelling word page for Grade 2. Pick a word to hear it said, explained, used in a sentence, and spelled letter by letter. The big word sits on four-line notebook paper, and each letter lights up as it is spoken. A ? button explains the spelling pattern in English and in Mandarin with zhuyin. Light blue and navy. Also called a talking spelling list or spelling audio practice.">
+<meta name="claude:search" content="A Grade 2 spelling site with recorded voices. Pick a list, then Study each word, Listen and spell out loud, Practice by tapping letters, or take a spelling Test on the screen or on paper. Words sit on four-line notebook paper. A ? button explains the spelling pattern in English and in Mandarin with zhuyin. Light blue and navy. Also called spelling practice, a talking spelling list, or a dictation test.">
 <meta name="theme-color" content="#1b3272">
-<style>
-/* Colors come from the school uniform: light blue polo, navy shorts, double white stripe. */
-@font-face{font-family:Lexend;src:url(fonts/lexend-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Lexend;src:url(fonts/lexend-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Kai;src:url(fonts/lxgw-wenkai-tc-subset.woff2) format("woff2");font-display:swap}
-:root{color-scheme:only light;--polo:#8fcaf0;--navy:#1b3272;--ink:#14244f;--paper:#fff;--mark:#ffe35c;--rule:#7db4dd;--base:#e2574c;--soft:#dff0fb}
-*{box-sizing:border-box;min-width:0}
-html{font-size:17px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--polo);color:var(--ink);font:400 1rem/1.4 Lexend,"Trebuchet MS",Verdana,sans-serif;-webkit-tap-highlight-color:transparent}
-button,select{font:inherit;color:inherit;margin:0;border:0;touch-action:manipulation;cursor:pointer}
-button{-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none}
-svg{display:block}
-:focus{outline:none}
-:focus-visible{outline:.2rem solid var(--ink);outline-offset:.15rem}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* Phone, held upright: one column */
-header{background:var(--navy);color:#fff;padding:.55rem 1rem;display:flex;align-items:center;justify-content:space-between}
-h1{font-weight:500;font-size:1.15rem;line-height:1.2;margin:0}
-#focus{background:none;color:#fff;font-size:1rem;line-height:1.2;min-height:2.75rem;padding:0;margin:0;display:flex;align-items:center;text-align:left}
-#focus b{flex:none;width:1.6rem;height:1.6rem;line-height:1.6rem;margin-left:.5rem;border-radius:50%;background:var(--mark);color:var(--ink);font-weight:500;text-align:center}
-#pick{background:#fff;color:var(--ink);font-weight:500;font-size:1rem;min-height:2.75rem;padding:0 .6rem;border-radius:.4rem;margin-left:.75rem}
-#stage{padding:1rem;max-width:44rem;margin:0 auto}
-nav{background:var(--navy);color:#fff;padding:1rem 1rem 1.5rem;position:relative}
-nav::before{content:"";display:block;height:.75rem;margin:-1rem -1rem 1rem;border-top:.25rem solid #fff;border-bottom:.25rem solid #fff;background:var(--navy);position:relative;top:.25rem}
-#words{list-style:none;margin:0 auto;padding:0;max-width:44rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:.4rem}
-#words button{width:100%;min-height:3rem;padding:.3rem .2rem;border-radius:.4rem;background:#2d478f;color:#fff;font-size:1.05rem;line-height:1.2}
-#words button[aria-current=true]{background:#fff;color:var(--ink);font-weight:500}
-nav :focus-visible,header :focus-visible{outline-color:var(--mark)}
-
-/* The word, on four-line paper */
-#paper{background:var(--paper);border-radius:.5rem;padding:.9rem .75rem 1rem;overflow:hidden}
-#lines{position:relative}
-#lines i{position:absolute;left:-3rem;right:-3rem;height:2px;margin-top:-1px;background:var(--rule)}
-#lines i.b{background:var(--base)}
-#word{position:relative;display:grid;margin:0 auto}
-#word button{background:none;padding:0;border-radius:.3rem}
-#word svg{width:100%;height:auto;overflow:visible}
-#word text{font-family:Lexend,"Trebuchet MS",Verdana,sans-serif;font-weight:400;font-size:100px;fill:var(--ink)}
-#word button.on{background:var(--mark);mix-blend-mode:multiply}
-
-/* Sound buttons */
-.row{display:grid;grid-gap:.6rem;margin-top:.6rem}
-.three{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}
-.say{background:#fff;border-radius:.5rem;min-height:3.25rem;padding:.5rem .6rem;font-weight:500;display:flex;align-items:center;justify-content:center;text-align:left;line-height:1.25}
-.say svg{width:1.5rem;height:1.5rem;flex:none;margin-right:.45rem;fill:var(--navy)}
-.say.text{justify-content:flex-start;padding:.6rem .75rem}
-.say.text svg{margin-right:.7rem}
-.say small{display:block;font-size:.85rem;font-weight:500}
-.say span span{display:block;font-weight:400;font-size:1.1rem;line-height:1.35}
-.say.on{background:var(--mark)}
-#slow[aria-pressed=true]{background:var(--navy);color:#fff}
-#slow[aria-pressed=true] svg{fill:#fff}
-.play{grid-template-columns:3.6rem minmax(0,1fr) 3.6rem}
-.play button{background:var(--navy);color:#fff;border-radius:.5rem;min-height:3.6rem;font-weight:500;font-size:1.2rem;display:flex;align-items:center;justify-content:center;padding:0}
-.play svg{width:1.6rem;height:1.6rem;fill:#fff}
-#all svg{margin-right:.5rem}
-#msg{margin:.6rem 0 0;padding:.6rem .75rem;background:#fff;border-radius:.5rem;border:.15rem solid var(--base)}
-#msg[hidden]{display:none}
-
-/* What this kind of word is, in English and Mandarin with zhuyin */
-#about{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;background:rgba(20,36,79,.72);overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;padding:1rem}
-#about[hidden]{display:none}
-#card{background:#fff;border-radius:.75rem;width:100%;max-width:38rem;margin:auto;padding:1.25rem}
-#card h2{font-size:1.35rem;font-weight:500;line-height:1.25;margin:0 0 .5rem}
-#en{font-size:1.15rem;line-height:1.5;margin:0}
-#zh{font-family:Kai,"BiauKai","DFKai-SB","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:1.65rem;line-height:1.75;margin:.9rem 0 1.1rem;padding-top:.7rem;border-top:2px solid var(--rule)}
-#zh .en{font-family:Lexend,sans-serif;font-size:.78em;margin:0 .14em}
-.k{white-space:nowrap}
-.z{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;margin-right:.08em}
-.z>span{display:block}
-.y{display:flex;flex-direction:column;align-items:center;justify-content:center;width:.38em;margin:0 .2em 0 .03em}
-.y i{display:block;position:relative;font-style:normal;font-size:.36em;line-height:1;height:1em}
-.y .t{position:absolute;left:100%;top:-.42em;margin-left:-.18em;font-size:1.15em;line-height:1}
-#zh .p{margin:0 -.12em}
-.y .dot{height:.55em}
-#ok{background:var(--navy);color:#fff;width:100%;min-height:3.25rem;border-radius:.5rem;font-weight:500;font-size:1.15rem}
-@media (max-width:359px){html{font-size:15px}}
-
-/* Tablet, laptop, smartboard, or a phone on its side: word list beside the word */
-@media (min-width:700px),(min-width:540px) and (orientation:landscape){
-  html{font-size:17px;font-size:clamp(17px,min(1.42vw,2.45vh),56px)}
-  body{display:grid;height:100vh;height:100dvh;grid-template-columns:minmax(0,19rem) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
-  header{grid-column:1;padding:1rem 1rem .75rem;display:block}
-  h1{font-size:1.35rem}
-  #pick{margin:.6rem 0 0;width:100%}
-  nav{grid-column:1;grid-row:2;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.25rem 1rem 1rem}
-  nav::before{display:none}
-  #words{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #words button{min-height:3.3rem;font-size:1.15rem}
-  #stage{grid-column:2;grid-row:1/3;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:none;margin:0;padding:1.25rem 1.5rem;display:flex;flex-direction:column;border-left:.75rem double #fff;background:var(--polo)}
-  #in{width:100%;max-width:52rem;margin:auto}
-  #paper{padding:1.1rem 1.2rem 1.2rem}
-  .row{grid-gap:.75rem;margin-top:.75rem}
-  #card{max-width:44rem;padding:1.75rem}
-  #card h2{font-size:1.6rem}
-  #en{font-size:1.35rem}
-  #zh{font-size:2.05rem}
-  .say{min-height:3.6rem;font-size:1.1rem}
-  .say.text{padding:.8rem 1rem}
-  .say span span{font-size:1.3rem}
-  .play{grid-template-columns:4.5rem minmax(0,1fr) 4.5rem}
-  .play button{min-height:4rem;font-size:1.35rem}
-}
-/* Upright tablet: narrower list so the word stays big */
-@media (min-width:700px) and (orientation:portrait){
-  html{font-size:18px;font-size:clamp(17px,2.4vw,56px)}
-  body{grid-template-columns:minmax(0,11.5rem) minmax(0,1fr)}
-  #words{grid-template-columns:minmax(0,1fr)}
-  #words button{min-height:3.1rem}
-}
-/* Phone on its side: not much height */
-@media (min-width:540px) and (max-height:480px){
-  html{font-size:14px}
-  body{grid-template-columns:minmax(0,14rem) minmax(0,1fr)}
-  header{padding:.4rem .75rem .3rem}
-  #focus,#pick{min-height:3.15rem}
-  #pick{margin-top:.2rem}
-  nav{padding:.25rem .75rem .75rem}
-  #stage{padding:.75rem}
-  #paper{padding:.3rem .75rem .4rem}
-  #word{max-width:72%}
-  .texts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .say span span{font-size:1.15rem;line-height:1.25}
-  .row{grid-gap:.5rem;margin-top:.5rem}
-  #words button{min-height:3.15rem}
-  .say{min-height:3.15rem}
-  .say.text{padding:.35rem .6rem}
-  .play button{min-height:3.3rem}
-  #card{padding:.9rem 1.25rem}
-  #card h2{font-size:1.3rem;margin-bottom:.25rem}
-  #en{font-size:1.15rem}
-  #zh{font-size:1.75rem;line-height:1.6;margin:.5rem 0 .6rem;padding-top:.4rem}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div><h1 id="title">Spelling words</h1><button id="focus" aria-haspopup="dialog"><span id="kind"></span><b aria-hidden="true">?</b></button></div><select id="pick" aria-label="Choose a list" hidden></select></header>
 
-<main id="stage"><div id="in">
-  <div id="paper"><div id="lines"><i></i><i></i><i class="b"></i><i></i><div id="word"></div></div></div>
-  <div class="row three">
-    <button class="say" id="b-word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg>Word</button>
-    <button class="say" id="b-spell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg>Spell it</button>
-    <button class="say" id="slow" aria-pressed="false">Slow</button>
-  </div>
-  <div class="row texts">
-    <button class="say text" id="b-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg><span><small>Meaning</small><span id="meaning"></span></span></button>
-    <button class="say text" id="b-sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg><span><small>Sentence</small><span id="sentence"></span></span></button>
-  </div>
-  <div class="row play">
-    <button id="back" aria-label="Word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L6 12z"/></svg></button>
-    <button id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="allicon" d="M6 3.5v17L20 12z"/></svg><span id="alltext">Play all</span></button>
-    <button id="next" aria-label="Next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l11-8z"/></svg></button>
-  </div>
-  <p id="msg" role="alert" hidden>The sound did not load. Check the internet, then tap again.</p>
-</div></main>
+<div id="v-home">
+  <header class="top">
+    <a href="https://sites.google.com/yuteh.ntpc.edu.tw/yuteh-g2/home-page">Yuteh Grade 2 English</a>
+    <h1>Grade 2 Spelling</h1>
+    <div class="choose"><select class="pick" id="home-pick" aria-label="Choose a list"></select>
+      <button class="focus" aria-haspopup="dialog"><span class="kind"></span><b aria-hidden="true">?</b></button></div>
+  </header>
+  <main><ul class="modes">
+    <li><button class="mode" id="go-study"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3.200-1 6-.7 8.200 1v13.500C9 17.900 6.200 17.600 3 18.500zM21 5c-3.200-1-6-.7-8.200 1v13.500c2.200-1.600 5-1.900 8.200-1z"/></svg></span><span class="strip"><b>Study</b></span><span class="note">Hear and see each word</span><span class="more" hidden></span></button></li>
+    <li><button class="mode" id="go-listen"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a9 9 0 0 0-9 9V18a2.500 2.500 0 0 0 2.500 2.500H8V13H5v-.5a7 7 0 0 1 14 0v.5h-3v7.500h2.500A2.500 2.500 0 0 0 21 18v-5.500a9 9 0 0 0-9-9z"/></svg></span><span class="strip"><b>Listen</b></span><span class="note">Spell the words out loud</span><span class="more" hidden></span></button></li>
+    <li><button class="mode" id="go-practice"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM15.800 13.200h2.400v2.600h2.600v2.400h-2.600v2.600h-2.400v-2.600h-2.600v-2.400h2.600z"/></svg></span><span class="strip"><b>Practice</b></span><span class="note">Tap the letters to spell</span><span class="more" hidden></span></button></li>
+    <li><button class="mode" id="go-test"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 2.800 21.200 7.500 8.500 20.200 3 21l.8-5.500zM14 21h7v-2.200h-4.800z"/></svg></span><span class="strip"><b>Test</b></span><span class="note">On the screen or on paper</span><span class="more" hidden></span></button></li>
+  </ul>
+  <div class="extras"><a id="print" target="_blank" rel="noopener" href="print/spelling-list-01.pdf">Print a worksheet</a>
+  <button id="parents-open" aria-haspopup="dialog">For parents <span lang="zh-Hant-TW">給家長</span></button></div></main>
+</div>
 
-<nav aria-label="Words in this list"><ul id="words"></ul></nav>
+<div id="v-study" hidden>
+  <header><button class="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2 4 13l1.500-1.300V20.500h5V15h3v5.500h5v-8.800L20 13l1.500-1.800z"/></svg></button><div><h1>Study <span class="listname"></span></h1><button class="focus" aria-haspopup="dialog"><span class="kind"></span><b aria-hidden="true">?</b></button></div><select class="pick" id="study-pick" aria-label="Choose a list"></select></header>
+  <main id="stage"><div id="in">
+    <div class="paper"><div id="s-paper"></div></div>
+    <div class="row three">
+      <button class="say" id="b-word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg>Word</button>
+      <button class="say" id="b-spell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg>Spell it</button>
+      <button class="say" id="slow" aria-pressed="false">Slow</button>
+    </div>
+    <div class="row texts">
+      <button class="say text" id="b-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg><span><small>Meaning</small><span id="meaning"></span></span></button>
+      <button class="say text" id="b-sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8zM16 3.5v2.2a7 7 0 0 1 0 12.6v2.2a9 9 0 0 0 0-17z"/></svg><span><small>Sentence</small><span id="sentence"></span></span></button>
+    </div>
+    <div class="row play">
+      <button id="back" aria-label="Word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L6 12z"/></svg></button>
+      <button id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="allicon" d="M6 3.5v17L20 12z"/></svg><span id="alltext">Play all</span></button>
+      <button id="next" aria-label="Next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l11-8z"/></svg></button>
+    </div>
+  </div></main>
+  <nav aria-label="Words in this list"><ul id="words"></ul></nav>
+</div>
 
-<div id="about" role="dialog" aria-modal="true" aria-labelledby="kind2" hidden><div id="card">
-  <h2 id="kind2"></h2><p id="en"></p><p id="zh" lang="zh-Hant-TW"></p><button id="ok">Close</button>
+<div id="v-listen" class="page" hidden>
+  <header class="bar"><button class="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2 4 13l1.500-1.300V20.500h5V15h3v5.500h5v-8.800L20 13l1.500-1.800z"/></svg></button><h1>Listen <span class="listname"></span></h1><p class="count" id="l-count"></p></header>
+  <main>
+    <div class="paper"><div id="l-paper"></div></div>
+    <p class="status" id="l-status"></p>
+    <div class="bar-time"><i id="l-bar"></i></div>
+    <div class="row play">
+      <button id="l-back" aria-label="Word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L6 12z"/></svg></button>
+      <button id="l-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="l-icon" d="M6 3.5v17L20 12z"/></svg><span id="l-playtext">Play</span></button>
+      <button id="l-next" aria-label="Next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l11-8z"/></svg></button>
+    </div>
+    <div class="quiet" id="l-quiet" role="group" aria-label="Time to spell out loud"><span>Time to spell</span>
+      <button value="off">None</button><button value="normal">Normal</button><button value="long">Long</button></div>
+  </main>
+</div>
+
+<div id="v-practice" class="page" hidden>
+  <header class="bar"><button class="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2 4 13l1.500-1.300V20.500h5V15h3v5.500h5v-8.800L20 13l1.500-1.800z"/></svg></button><h1>Practice <span class="listname"></span></h1><p class="count" id="p-count"></p></header>
+  <main id="p-body"></main>
+</div>
+
+<div id="v-test" class="page" hidden>
+  <header class="bar"><button class="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2 4 13l1.500-1.300V20.500h5V15h3v5.500h5v-8.800L20 13l1.500-1.800z"/></svg></button><h1>Test <span class="listname"></span></h1><p class="count" id="t-count"></p></header>
+  <main id="t-body"></main>
+</div>
+
+<div id="about" class="cover" role="dialog" aria-modal="true" aria-labelledby="kind2" hidden><div class="card">
+  <h2 class="kind" id="kind2"></h2><p id="en"></p><p id="zh" lang="zh-Hant-TW"></p><button class="close">Close</button>
 </div></div>
+
+<div id="parents" class="cover" role="dialog" aria-modal="true" aria-labelledby="parents-h" hidden><div class="card">
+  <h2 id="parents-h">For parents</h2>
+  <ul>
+    <li><b>Study:</b> hear each word, its meaning, a sentence, and its spelling.</li>
+    <li><b>Listen:</b> good for the car. Your child hears a word, spells it out loud, and then hears the answer.</li>
+    <li><b>Practice:</b> tap the letters to spell each word, with help when needed.</li>
+    <li><b>Test:</b> the same pattern as our class test: word, sentence, word. The sentences on the class test are different.</li>
+    <li><b>Print a worksheet:</b> practice on A4 paper, away from the screen. It is optional and does not need to be handed in.</li>
+  </ul>
+  <p>Before a drive, open this week’s list at home on Wi-Fi. It can then keep working when the signal is weak.</p>
+  <div lang="zh-Hant-TW" class="tw">
+    <h2>給家長</h2>
+    <ul>
+      <li><b>Study 學習：</b>聽單字、意思、例句和拼法。</li>
+      <li><b>Listen 聽力：</b>適合坐車時使用。孩子聽完單字後大聲拼出來，再聽正確答案。</li>
+      <li><b>Practice 練習：</b>點選字母拼出單字，需要時可以按 Help me 得到提示。</li>
+      <li><b>Test 測驗：</b>方式和學校的考試一樣：先唸單字，再唸句子，最後再唸一次單字。學校考試的句子不同。</li>
+      <li><b>Print a worksheet 列印練習單：</b>A4 紙本練習，不用看螢幕。自由練習，不需要交回學校。</li>
+    </ul>
+    <p>出門前，請先在家用 Wi-Fi 打開這週的單字表，路上訊號不好時也能繼續使用。</p>
+  </div>
+  <button class="close">Close 關閉</button>
+</div></div>
+
+<p id="msg" role="alert" hidden>The sound did not load. Check the internet, then tap again.</p>
 
 <script src="words.js"></script>
 <script src="focus.js"></script>
-<script>
-(function(){
-"use strict";
-var $=function(id){return document.getElementById(id)};
-window.SOUNDS={};
-var LISTS=window.LISTS||[], FOCUS=window.FOCUS||{}, li=0, wi=0, slow=false;
-
-// Width of each letter in Lexend Regular, in hundredths of the font size.
-var ADV={a:63,b:63,c:54,d:63,e:59,f:39,g:65,h:60,i:28,j:26,k:57,l:25,m:92,n:60,o:62,p:63,q:63,r:40,s:48,t:38,u:60,v:57,w:80,x:56,y:58,z:48,J:64,"'":20};
-var PAD=12, TOP=84, H=112;      // drawing is H tall, letters sit on a line at TOP
-[TOP-74,TOP-53,TOP,TOP+23].forEach(function(y,i){$("lines").children[i].style.top=(y/H*100)+"%"});
-
-// ---- sound -------------------------------------------------------------
-// One <audio> element for everything. iPhones only let an element play after a
-// tap, and an <audio> element is still heard when the phone is set to silent.
-var au=new Audio(), run=0, raf=0;
-au.preload="auto";
-var ORDER=["word","meaning","sentence","spell","word"];
-function cur(){return LISTS[li].words[wi]}
-function clear(){
-  cancelAnimationFrame(raf);
-  Array.prototype.forEach.call(document.querySelectorAll(".say.on,#word .on"),function(e){e.classList.remove("on")});
-}
-function idle(){clear();$("alltext").textContent="Play all";$("allicon").setAttribute("d","M6 3.5v17L20 12z")}
-function stop(){run++;au.onended=au.onerror=null;au.pause();idle()}
-function follow(times){
-  var boxes=$("word").children,t=au.currentTime;
-  for(var i=0;i<boxes.length;i++)boxes[i].classList.toggle("on",t>=times[i][0]-.03&&t<times[i][1]+.12);
-  raf=requestAnimationFrame(function(){follow(times)});
-}
-// Each list's sounds are in one file: audio/list-07.js. Get it once, then every tap is instant.
-var asked={}, blobs={};
-function need(pack,cb){
-  if(window.SOUNDS[pack]){cb(true);return}
-  if(asked[pack]){asked[pack].push(cb);return}
-  var q=asked[pack]=[cb],e=document.createElement("script");
-  function end(){asked[pack]=null;var ok=!!window.SOUNDS[pack];q.forEach(function(f){f(ok)})}
-  e.onload=end;e.onerror=function(){e.remove();end()};
-  e.src="audio/"+pack+".js";document.body.appendChild(e);
-}
-function clip(name){
-  if(!blobs[name]){
-    var s=atob(window.SOUNDS[name.split("/")[0]][name]),n=s.length,u=new Uint8Array(n);
-    while(n--)u[n]=s.charCodeAt(n);
-    blobs[name]=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}));
-  }
-  return blobs[name];
-}
-// A tiny silent sound, played inside the first tap, so an iPhone lets the page
-// play the real sound a moment later if the list is still loading.
-var QUIET="data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==";
-function start(name,done){
-  var me=run,pack=name.split("/")[0];
-  $("msg").hidden=true;
-  function fail(e){
-    if(me!==run||(e&&e.name==="AbortError"))return;
-    stop();$("msg").hidden=false;
-  }
-  if(!window.SOUNDS[pack]){
-    au.src=QUIET;var q=au.play();if(q&&q.catch)q.catch(function(){});
-    need(pack,function(ok){if(me===run){if(ok)go();else fail()}});
-  }else go();
-  function go(){
-    au.onended=function(){if(me===run)done()};
-    au.onerror=fail;
-    au.src=clip(name);
-    au.preservesPitch=au.webkitPreservesPitch=au.mozPreservesPitch=true;
-    au.defaultPlaybackRate=au.playbackRate=slow?.7:1;
-    var p=au.play();
-    if(p&&p.catch)p.catch(fail);
-  }
-}
-function play(parts){
-  stop();
-  var me=run,i=0;
-  (function step(){
-    if(me!==run)return;
-    clear();
-    if(i>=parts.length){idle();return}
-    var k=parts[i++];
-    $("b-"+k).classList.add("on");
-    start(cur().f+"-"+k,function(){cancelAnimationFrame(raf);setTimeout(step,i<parts.length?450:0)});
-    if(k==="spell")follow(cur().t);
-  })();
-}
-function playAll(){
-  if($("alltext").textContent==="Stop"){stop();return}
-  play(ORDER);
-  $("alltext").textContent="Stop";$("allicon").setAttribute("d","M5 5h14v14H5z");
-}
-function letter(ch,box){
-  stop();box.classList.add("on");
-  start("letters/"+(ch==="'"?"apostrophe":ch.toLowerCase()),idle);
-}
-// ---- page --------------------------------------------------------------
-function show(i,say){
-  var W=LISTS[li].words;
-  stop();$("msg").hidden=true;
-  wi=(i+W.length)%W.length;
-  var w=cur(),box=$("word"),total=0,cols=[];
-  box.textContent="";
-  w.w.split("").forEach(function(ch){
-    var a=(ADV[ch]||62)+PAD,b=document.createElement("button"),NS="http://www.w3.org/2000/svg";
-    var s=document.createElementNS(NS,"svg"),t=document.createElementNS(NS,"text");
-    total+=a;cols.push("minmax(0,"+a+"fr)");
-    b.setAttribute("aria-label",ch==="'"?"apostrophe":"Letter "+ch.toUpperCase());
-    s.setAttribute("viewBox","0 0 "+a+" "+H);s.setAttribute("aria-hidden","true");
-    t.setAttribute("x",PAD/2);t.setAttribute("y",TOP);t.textContent=ch;
-    s.appendChild(t);b.appendChild(s);
-    b.onclick=function(){letter(ch,b)};
-    box.appendChild(b);
-  });
-  box.style.gridTemplateColumns=cols.join(" ");
-  // Short words stop growing at the same letter size as a six-letter word.
-  box.style.width=Math.min(100,total/420*100)+"%";
-  $("meaning").textContent=w.m;$("sentence").textContent=w.s;
-  Array.prototype.forEach.call($("words").querySelectorAll("button"),function(b,n){
-    if(n===wi){b.setAttribute("aria-current","true")}else b.removeAttribute("aria-current");
-  });
-  if(say)play(["word"]);
-}
-function openList(n){
-  li=n;var L=LISTS[n],ul=$("words");
-  $("title").textContent="Spelling List "+L.n;$("kind").textContent=$("kind2").textContent=L.focus;$("pick").value=n;
-  ul.textContent="";
-  L.words.forEach(function(w,i){
-    var l=document.createElement("li"),b=document.createElement("button");
-    b.textContent=w.w;
-    b.onclick=function(){
-      show(i,true);
-      var top=$("stage").getBoundingClientRect().top;
-      if(top<0)window.scrollTo(0,Math.max(0,window.pageYOffset+top));
-    };
-    l.appendChild(b);ul.appendChild(l);
-  });
-  show(0,false);
-  about(L.n);
-  need("list-"+(L.n<10?"0":"")+L.n,function(){need("letters",function(){})});
-  try{localStorage.setItem("spelling-list",L.n)}catch(e){}
-}
-// Turns 字ㄗˋ into the character with its zhuyin stacked on the right, tone mark beside it.
-function about(n){
-  var f=FOCUS[n],zh=$("zh");
-  $("focus").disabled=!f;$("focus").lastElementChild.hidden=!f;
-  zh.textContent="";if(!f)return;
-  $("en").textContent=f.en;
-  var re=/([\u4e00-\u9fff])([\u3105-\u3129\u02ca\u02c7\u02cb\u02d9]*)|([A-Za-z]+)|([\u3000-\u303f\uff00-\uffef])/g,m,last=null;
-  function el(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;parent.appendChild(e);return e}
-  while((m=re.exec(f.zh))){
-    if(m[4]){el("span","p",m[4],last||zh);continue}    // keep , and . with the word before
-    last=el("span","k","",zh);
-    if(m[3]){el("span","en",m[3],last)}
-    else{
-      var z=el("span","z","",last);el("span","",m[1],z);
-      var y=el("span","y","",z);y.setAttribute("aria-hidden","true");
-      m[2].split("").forEach(function(c){
-        if(c==="\u02d9")el("i","dot",c,y);
-        else if("\u02ca\u02c7\u02cb".indexOf(c)>=0)el("span","t",c,y.lastElementChild);
-        else el("i","",c,y);
-      });
-    }
-    zh.appendChild(document.createTextNode("\u200b"));   // a line may break here
-  }
-}
-function openAbout(){stop();$("about").hidden=false;$("ok").focus()}
-function closeAbout(){$("about").hidden=true;$("focus").focus()}
-function fromHash(){
-  var m=/^#list-(\d+)$/.exec(location.hash);
-  if(m)for(var i=0;i<LISTS.length;i++)if(LISTS[i].n===+m[1])return i;
-  return -1;
-}
-if(!LISTS.length){$("msg").textContent="No word lists have been added yet.";$("msg").hidden=false;return}
-LISTS.forEach(function(L,i){var o=document.createElement("option");o.value=i;o.textContent="List "+L.n;$("pick").appendChild(o)});
-$("pick").hidden=LISTS.length<2;
-$("pick").onchange=function(){openList(+this.value)};
-["word","meaning","sentence","spell"].forEach(function(k){$("b-"+k).onclick=function(){play([k])}});
-$("all").onclick=playAll;
-$("back").onclick=function(){show(wi-1,true)};
-$("next").onclick=function(){show(wi+1,true)};
-$("slow").onclick=function(){
-  slow=!slow;this.setAttribute("aria-pressed",slow);
-  au.defaultPlaybackRate=au.playbackRate=slow?.7:1;
-};
-document.addEventListener("keydown",function(e){
-  if(!$("about").hidden){if(e.key==="Escape")closeAbout();if(e.key==="Tab"){e.preventDefault();$("ok").focus()}return}
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.id==="pick")return;
-  if(e.key==="ArrowRight")show(wi+1,true);
-  if(e.key==="ArrowLeft")show(wi-1,true);
-});
-window.addEventListener("hashchange",function(){var i=fromHash();if(i>=0)openList(i)});
-$("focus").onclick=openAbout;$("ok").onclick=closeAbout;
-$("about").onclick=function(e){if(e.target===this)closeAbout()};
-// Open the list in the link, or else the list used last time.
-var first=fromHash(),was=0;
-if(first<0){try{was=+localStorage.getItem("spelling-list")}catch(e){}
-  LISTS.forEach(function(L,i){if(L.n===was)first=i})}
-openList(Math.max(0,first));
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

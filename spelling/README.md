@@ -1,19 +1,22 @@
 # Grade 2 spelling words
 
-Tap a word to hear it, its meaning, a sentence, and its spelling.
+Pick a list, then Study, Listen, Practice, or Test. For Yuteh Grade 2 English.
 
 ## Put it online (GitHub Pages)
 Upload everything in this folder to a public repository and keep the folders as they are.
 Settings > Pages > Deploy from a branch > main / (root).
-A link to one list: add `#list-7` to the end of the address.
+A link to one list: add `#list-7` to the end of the address. Straight to one part: `#list-7-listen` (or `-study`, `-practice`, `-test`).
 
 ## Use it without the internet
 Copy the whole folder to the computer or a USB drive and open `index.html`.
 
 ## What is in the folder
-- `index.html` the page, `words.js` the words, `focus.js` the ? explanations (English and Chinese with zhuyin)
-- `audio/` one sound file for each list, plus the letter names
+- `index.html` the page, `style.css` how it looks, `app.js` how it works
+- `words.js` the words, `focus.js` the ? explanations (English and Chinese with zhuyin)
+- `sw.js` saves the page on the phone, so lists that were opened before still work with no signal
+- `audio/` one sound file for each list, plus the letter names and the short voice prompts
 - `fonts/`
+- `print/` one A4 worksheet for each list (made by `tools/build_sheets.py`)
 - `tools/` the recordings and the script that cuts them. It comes in its own zip, because the page does not need it.
 
 ## Change or add a recording
