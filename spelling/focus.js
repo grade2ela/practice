@@ -1,0 +1,27 @@
+// What each list is about. In the Chinese, each character is followed by its zhuyin.
+window.FOCUS = {
+1:{en:"Short vowels have a quick sound. Listen to the a in sad and the i in win.",
+zh:"短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ唸ㄋㄧㄢˋ起ㄑㄧˇ來ㄌㄞˊ很ㄏㄣˇ短ㄉㄨㄢˇ。sad 裡ㄌㄧˇ的˙ㄉㄜ a 和ㄏㄢˋ win 裡ㄌㄧˇ的˙ㄉㄜ i，都ㄉㄡ是ㄕˋ短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ。"},
+2:{en:"Short vowels have a quick sound. Listen to the o in job, the u in hug, and the e in net.",
+zh:"短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ唸ㄋㄧㄢˋ起ㄑㄧˇ來ㄌㄞˊ很ㄏㄣˇ短ㄉㄨㄢˇ。job 裡ㄌㄧˇ的˙ㄉㄜ o、hug 裡ㄌㄧˇ的˙ㄉㄜ u 和ㄏㄢˋ net 裡ㄌㄧˇ的˙ㄉㄜ e，都ㄉㄡ是ㄕˋ短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ。"},
+3:{en:"The e at the end is silent. It makes the vowel say its own name, like a in cake and i in line.",
+zh:"字ㄗˋ尾ㄨㄟˇ的˙ㄉㄜ e 不ㄅㄨˋ發ㄈㄚ音ㄧㄣ，但ㄉㄢˋ是ㄕˋ會ㄏㄨㄟˋ讓ㄖㄤˋ前ㄑㄧㄢˊ面ㄇㄧㄢˋ的˙ㄉㄜ母ㄇㄨˇ音ㄧㄣ唸ㄋㄧㄢˋ出ㄔㄨ自ㄗˋ己ㄐㄧˇ的˙ㄉㄜ名ㄇㄧㄥˊ字ㄗˋ，像ㄒㄧㄤˋ cake 裡ㄌㄧˇ的˙ㄉㄜ a 和ㄏㄢˋ line 裡ㄌㄧˇ的˙ㄉㄜ i。"},
+4:{en:"The e at the end is silent. It makes the vowel long, like o in nose and u in June.",
+zh:"字ㄗˋ尾ㄨㄟˇ的˙ㄉㄜ e 不ㄅㄨˋ發ㄈㄚ音ㄧㄣ，但ㄉㄢˋ是ㄕˋ會ㄏㄨㄟˋ讓ㄖㄤˋ前ㄑㄧㄢˊ面ㄇㄧㄢˋ的˙ㄉㄜ母ㄇㄨˇ音ㄧㄣ變ㄅㄧㄢˋ成ㄔㄥˊ長ㄔㄤˊ母ㄇㄨˇ音ㄧㄣ，像ㄒㄧㄤˋ nose 裡ㄌㄧˇ的˙ㄉㄜ o 和ㄏㄢˋ June 裡ㄌㄧˇ的˙ㄉㄜ u。"},
+5:{en:"Add a silent e to the end, and the short vowel becomes long. Cap becomes cape.",
+zh:"在ㄗㄞˋ字ㄗˋ尾ㄨㄟˇ加ㄐㄧㄚ上ㄕㄤˋ不ㄅㄨˋ發ㄈㄚ音ㄧㄣ的˙ㄉㄜ e，短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ就ㄐㄧㄡˋ會ㄏㄨㄟˋ變ㄅㄧㄢˋ成ㄔㄥˊ長ㄔㄤˊ母ㄇㄨˇ音ㄧㄣ，像ㄒㄧㄤˋ cap 變ㄅㄧㄢˋ成ㄔㄥˊ cape。"},
+6:{en:"A blend is two or three consonants said close together. You can hear each sound, like gl in globe and st in stove.",
+zh:"混ㄏㄨㄣˋ合ㄏㄜˊ音ㄧㄣ就ㄐㄧㄡˋ是ㄕˋ兩ㄌㄧㄤˇ個ㄍㄜˋ或ㄏㄨㄛˋ三ㄙㄢ個ㄍㄜˋ子ㄗˇ音ㄧㄣ連ㄌㄧㄢˊ在ㄗㄞˋ一ㄧˋ起ㄑㄧˇ唸ㄋㄧㄢˋ，每ㄇㄟˇ個ㄍㄜˋ音ㄧㄣ都ㄉㄡ聽ㄊㄧㄥ得˙ㄉㄜ到ㄉㄠˋ，像ㄒㄧㄤˋ globe 裡ㄌㄧˇ的˙ㄉㄜ gl 和ㄏㄢˋ stove 裡ㄌㄧˇ的˙ㄉㄜ st。"},
+7:{en:"A final blend is two consonants at the end of a word. Say them close together, like mp in camp and nd in pond.",
+zh:"字ㄗˋ尾ㄨㄟˇ混ㄏㄨㄣˋ合ㄏㄜˊ音ㄧㄣ就ㄐㄧㄡˋ是ㄕˋ字ㄗˋ的˙ㄉㄜ最ㄗㄨㄟˋ後ㄏㄡˋ面ㄇㄧㄢˋ有ㄧㄡˇ兩ㄌㄧㄤˇ個ㄍㄜˋ子ㄗˇ音ㄧㄣ，要ㄧㄠˋ連ㄌㄧㄢˊ在ㄗㄞˋ一ㄧˋ起ㄑㄧˇ唸ㄋㄧㄢˋ，像ㄒㄧㄤˋ camp 裡ㄌㄧˇ的˙ㄉㄜ mp 和ㄏㄢˋ pond 裡ㄌㄧˇ的˙ㄉㄜ nd。"},
+8:{en:"Two of the same letter make just one sound, like ll in hill and ss in kiss.",
+zh:"兩ㄌㄧㄤˇ個ㄍㄜˋ一ㄧˊ樣ㄧㄤˋ的˙ㄉㄜ子ㄗˇ音ㄧㄣ在ㄗㄞˋ一ㄧˋ起ㄑㄧˇ，只ㄓˇ唸ㄋㄧㄢˋ一ㄧˊ個ㄍㄜˋ音ㄧㄣ，像ㄒㄧㄤˋ hill 裡ㄌㄧˇ的˙ㄉㄜ ll 和ㄏㄢˋ kiss 裡ㄌㄧˇ的˙ㄉㄜ ss。"},
+9:{en:"A digraph is two letters that make one sound, like sh in dish, th in thin, ch in chase, and wh in white.",
+zh:"兩ㄌㄧㄤˇ個ㄍㄜˋ字ㄗˋ母ㄇㄨˇ合ㄏㄜˊ在ㄗㄞˋ一ㄧˋ起ㄑㄧˇ，只ㄓˇ發ㄈㄚ一ㄧˊ個ㄍㄜˋ音ㄧㄣ，像ㄒㄧㄤˋ dish 裡ㄌㄧˇ的˙ㄉㄜ sh、thin 裡ㄌㄧˇ的˙ㄉㄜ th、chase 裡ㄌㄧˇ的˙ㄉㄜ ch 和ㄏㄢˋ white 裡ㄌㄧˇ的˙ㄉㄜ wh。"},
+10:{en:"The letters k and ck make the same sound. We often use ck right after a short vowel, like rock and black.",
+zh:"k 和ㄏㄢˋ ck 的˙ㄉㄜ聲ㄕㄥ音ㄧㄣ一ㄧˊ樣ㄧㄤˋ。短ㄉㄨㄢˇ母ㄇㄨˇ音ㄧㄣ的˙ㄉㄜ後ㄏㄡˋ面ㄇㄧㄢˋ常ㄔㄤˊ常ㄔㄤˊ用ㄩㄥˋ ck，像ㄒㄧㄤˋ rock 和ㄏㄢˋ black。"},
+11:{en:"The letters ai and ay both say long a. We often see ai in the middle, like train, and ay at the end, like pay.",
+zh:"ai 和ㄏㄢˋ ay 都ㄉㄡ唸ㄋㄧㄢˋ長ㄔㄤˊ母ㄇㄨˇ音ㄧㄣ a。ai 常ㄔㄤˊ常ㄔㄤˊ在ㄗㄞˋ字ㄗˋ的˙ㄉㄜ中ㄓㄨㄥ間ㄐㄧㄢ，像ㄒㄧㄤˋ train；ay 常ㄔㄤˊ常ㄔㄤˊ在ㄗㄞˋ字ㄗˋ的˙ㄉㄜ最ㄗㄨㄟˋ後ㄏㄡˋ面ㄇㄧㄢˋ，像ㄒㄧㄤˋ pay。"},
+12:{en:"The letters ee and ea both say long e, like sheep and team.",
+zh:"ee 和ㄏㄢˋ ea 都ㄉㄡ唸ㄋㄧㄢˋ長ㄔㄤˊ母ㄇㄨˇ音ㄧㄣ e，像ㄒㄧㄤˋ sheep 和ㄏㄢˋ team。"}
+};
